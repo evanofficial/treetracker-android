@@ -1,0 +1,2 @@
+capture-new-user	e2e/flows/capture-new-user.yaml	passed	54		saved	1	
+capture-first-tree	e2e/flows/capture-first-tree.yaml	passed	42		saved	1	

@@ -1,0 +1,75 @@
+▶ B6 New user mid setup on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  4.1s
+  ✓ Take screenshot step-01-launchApp  239ms
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.5s
+    ✓ Tap on id: LanguageOption_ENGLISH  562ms
+    ✓ Tap on id: ArrowForwardButton  571ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  336ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  1ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  499ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.3s
+    ✓ Input text 5551230001  1.3s
+    ✓ Hide keyboard  169ms
+    ✓ Tap on id: ArrowForwardButton  157ms
+    ✓ Tap on id: FirstNameField  224ms
+    ✓ Input text Ada  255ms
+    ✓ Tap on id: LastNameField  173ms
+    ✓ Input text Admin  301ms
+    ✓ Hide keyboard  73ms
+    ✓ Tap on id: ArrowForwardButton  180ms
+    ✓ Tap on id: TutorialDoneButton  1.2s
+    ✓ Tap on id: CaptureButton  614ms
+    ✓ Wait until id: ApproveButton is visible  6ms
+    ✓ Tap on id: ApproveButton  150ms
+    ✓ Wait until id: TrackButton is visible  7ms
+  ✓ Run Sign up  22.6s
+  ✓ Take screenshot step-02-runFlow-signup  14ms
+  ✓ Tap on id: TrackButton  95ms
+  ✓ Take screenshot step-03-tapOn-TrackButton  12ms
+  ✓ Tap on id: OrangeAddButton  120ms
+  ✓ Take screenshot step-04-tapOn-OrangeAddButton  13ms
+  ✓ Tap on id: PrivacyPolicyCloseButton  82ms
+  ✓ Take screenshot step-05-tapOn-PrivacyPolicyCloseButton  11ms
+  ✓ Tap on id: PhoneCredentialButton  1.1s
+  ✓ Take screenshot step-06-tapOn-PhoneCredentialButton  11ms
+  ✓ Tap on id: PhoneField  91ms
+  ✓ Take screenshot step-07-tapOn-PhoneField  14ms
+  ✓ Input text 5551230002  484ms
+  ✓ Take screenshot step-08-inputText-5551230002  13ms
+  ✓ Hide keyboard  53ms
+  ✓ Take screenshot step-09-hideKeyboard  11ms
+  ✓ Tap on id: ArrowForwardButton  88ms
+  ✓ Take screenshot step-10-tapOn-ArrowForwardButton  12ms
+  ✓ Tap on id: FirstNameField  75ms
+  ✓ Take screenshot step-11-tapOn-FirstNameField  13ms
+  ✓ Input text Bea  247ms
+  ✓ Take screenshot step-12-inputText-Bea  13ms
+  ✓ Tap on id: LastNameField  164ms
+  ✓ Take screenshot step-13-tapOn-LastNameField  13ms
+  ✓ Input text Planter  246ms
+  ✓ Take screenshot step-14-inputText-Planter  13ms
+  ✓ Hide keyboard  66ms
+  ✓ Take screenshot step-15-hideKeyboard  12ms
+  ✓ Tap on id: ArrowForwardButton  185ms
+  ✓ Take screenshot step-16-tapOn-ArrowForwardButton  12ms
+  ✓ Tap on id: CaptureButton  446ms
+  ✓ Take screenshot step-17-tapOn-CaptureButton  14ms
+  ✓ Wait until id: ApproveButton is visible  7ms
+  ✓ Take screenshot step-18-extendedWaitUntil-ApproveButton  13ms
+  ✓ Tap on id: ApproveButton  128ms
+  ✓ Take screenshot step-19-tapOn-ApproveButton  12ms
+  ✓ Wait until id: OrgNameField is visible  5ms
+  ✓ Take screenshot step-20-extendedWaitUntil-OrgNameField  11ms
+  ✓ Assert that id: TrackButton is not visible  7ms
+  ✓ Tap on id: ArrowForwardButton  108ms
+  ✓ Take screenshot step-22-tapOn-ArrowForwardButton  60ms
+    ✓ Tap on id: TutorialDoneButton  120ms
+  ✓ Run flow when id: TutorialDoneButton is visible  1.1s
+  ✓ Take screenshot step-23-runFlow-TutorialDoneButton  19ms
+  ✓ Wait until id: CaptureButton is visible  18ms
+  ✓ Take screenshot step-24-end-extendedWaitUntil-CaptureButton  18ms
+✓ B6 New user mid setup passed in 50.9s
+  video: build/flow-results/flows/capture-new-user/tb/B6_New_user_mid_setup/recording.mp4
+
+1 passed in 53.4s

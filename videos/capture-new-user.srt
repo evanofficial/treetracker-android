@@ -1,0 +1,264 @@
+1
+00:00:00,000 --> 00:00:04,084
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:04,084 --> 00:00:04,324
+Take screenshot step-01-launchApp
+
+3
+00:00:04,324 --> 00:00:06,802
+Wait until id: LanguageOption_ENGLISH is visible
+
+4
+00:00:06,802 --> 00:00:08,118
+Tap on id: LanguageOption_ENGLISH
+
+5
+00:00:08,118 --> 00:00:09,329
+Tap on id: ArrowForwardButton
+
+6
+00:00:09,329 --> 00:00:10,606
+Tap on id: PrivacyPolicyCloseButton
+
+7
+00:00:10,606 --> 00:00:11,745
+Tap on id: PhoneCredentialButton
+
+8
+00:00:11,745 --> 00:00:12,897
+Tap on id: PhoneField
+
+9
+00:00:12,897 --> 00:00:14,184
+Input text 5551230001
+
+10
+00:00:14,184 --> 00:00:15,185
+Hide keyboard
+
+11
+00:00:15,185 --> 00:00:16,235
+Tap on id: ArrowForwardButton
+
+12
+00:00:16,235 --> 00:00:17,354
+Tap on id: FirstNameField
+
+13
+00:00:17,354 --> 00:00:18,354
+Input text Ada
+
+14
+00:00:18,354 --> 00:00:19,481
+Tap on id: LastNameField
+
+15
+00:00:19,481 --> 00:00:20,482
+Input text Admin
+
+16
+00:00:20,482 --> 00:00:21,482
+Hide keyboard
+
+17
+00:00:21,482 --> 00:00:22,531
+Tap on id: ArrowForwardButton
+
+18
+00:00:22,531 --> 00:00:24,633
+Tap on id: TutorialDoneButton
+
+19
+00:00:24,633 --> 00:00:25,806
+Tap on id: CaptureButton
+
+20
+00:00:25,806 --> 00:00:25,812
+Wait until id: ApproveButton is visible
+
+21
+00:00:25,812 --> 00:00:26,914
+Tap on id: ApproveButton
+
+22
+00:00:26,914 --> 00:00:26,922
+Wait until id: TrackButton is visible
+
+23
+00:00:26,922 --> 00:00:26,937
+Take screenshot step-02-runFlow-signup
+
+24
+00:00:26,937 --> 00:00:27,985
+Tap on id: TrackButton
+
+25
+00:00:27,985 --> 00:00:27,997
+Take screenshot step-03-tapOn-TrackButton
+
+26
+00:00:27,997 --> 00:00:29,054
+Tap on id: OrangeAddButton
+
+27
+00:00:29,054 --> 00:00:29,068
+Take screenshot step-04-tapOn-OrangeAddButton
+
+28
+00:00:29,068 --> 00:00:30,123
+Tap on id: PrivacyPolicyCloseButton
+
+29
+00:00:30,123 --> 00:00:30,135
+Take screenshot step-05-tapOn-PrivacyPolicyCloseButton
+
+30
+00:00:30,135 --> 00:00:31,200
+Tap on id: PhoneCredentialButton
+
+31
+00:00:31,200 --> 00:00:31,212
+Take screenshot step-06-tapOn-PhoneCredentialButton
+
+32
+00:00:31,212 --> 00:00:32,267
+Tap on id: PhoneField
+
+33
+00:00:32,267 --> 00:00:32,282
+Take screenshot step-07-tapOn-PhoneField
+
+34
+00:00:32,282 --> 00:00:33,283
+Input text 5551230002
+
+35
+00:00:33,283 --> 00:00:33,297
+Take screenshot step-08-inputText-5551230002
+
+36
+00:00:33,297 --> 00:00:34,297
+Hide keyboard
+
+37
+00:00:34,297 --> 00:00:34,308
+Take screenshot step-09-hideKeyboard
+
+38
+00:00:34,308 --> 00:00:35,363
+Tap on id: ArrowForwardButton
+
+39
+00:00:35,363 --> 00:00:35,376
+Take screenshot step-10-tapOn-ArrowForwardButton
+
+40
+00:00:35,376 --> 00:00:36,430
+Tap on id: FirstNameField
+
+41
+00:00:36,430 --> 00:00:36,444
+Take screenshot step-11-tapOn-FirstNameField
+
+42
+00:00:36,444 --> 00:00:37,444
+Input text Bea
+
+43
+00:00:37,444 --> 00:00:37,458
+Take screenshot step-12-inputText-Bea
+
+44
+00:00:37,458 --> 00:00:38,609
+Tap on id: LastNameField
+
+45
+00:00:38,609 --> 00:00:38,622
+Take screenshot step-13-tapOn-LastNameField
+
+46
+00:00:38,622 --> 00:00:39,623
+Input text Planter
+
+47
+00:00:39,623 --> 00:00:39,636
+Take screenshot step-14-inputText-Planter
+
+48
+00:00:39,636 --> 00:00:40,636
+Hide keyboard
+
+49
+00:00:40,636 --> 00:00:40,648
+Take screenshot step-15-hideKeyboard
+
+50
+00:00:40,648 --> 00:00:41,697
+Tap on id: ArrowForwardButton
+
+51
+00:00:41,697 --> 00:00:41,710
+Take screenshot step-16-tapOn-ArrowForwardButton
+
+52
+00:00:41,710 --> 00:00:42,814
+Tap on id: CaptureButton
+
+53
+00:00:42,814 --> 00:00:42,829
+Take screenshot step-17-tapOn-CaptureButton
+
+54
+00:00:42,829 --> 00:00:42,836
+Wait until id: ApproveButton is visible
+
+55
+00:00:42,836 --> 00:00:42,849
+Take screenshot step-18-extendedWaitUntil-ApproveButton
+
+56
+00:00:42,849 --> 00:00:43,898
+Tap on id: ApproveButton
+
+57
+00:00:43,898 --> 00:00:43,911
+Take screenshot step-19-tapOn-ApproveButton
+
+58
+00:00:43,911 --> 00:00:43,917
+Wait until id: OrgNameField is visible
+
+59
+00:00:43,917 --> 00:00:43,928
+Take screenshot step-20-extendedWaitUntil-OrgNameField
+
+60
+00:00:43,928 --> 00:00:43,936
+Assert that id: TrackButton is not visible
+
+61
+00:00:43,936 --> 00:00:44,982
+Tap on id: ArrowForwardButton
+
+62
+00:00:44,982 --> 00:00:45,098
+Take screenshot step-22-tapOn-ArrowForwardButton
+
+63
+00:00:45,098 --> 00:00:46,146
+Tap on id: TutorialDoneButton
+
+64
+00:00:46,146 --> 00:00:46,166
+Take screenshot step-23-runFlow-TutorialDoneButton
+
+65
+00:00:46,166 --> 00:00:46,185
+Wait until id: CaptureButton is visible
+
+66
+00:00:46,185 --> 00:00:46,203
+Take screenshot step-24-end-extendedWaitUntil-CaptureButton
+

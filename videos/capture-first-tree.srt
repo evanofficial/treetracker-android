@@ -1,0 +1,196 @@
+1
+00:00:00,000 --> 00:00:01,895
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:01,895 --> 00:00:02,125
+Take screenshot step-01-launchApp
+
+3
+00:00:02,125 --> 00:00:03,943
+Wait until id: LanguageOption_ENGLISH is visible
+
+4
+00:00:03,943 --> 00:00:05,137
+Tap on id: LanguageOption_ENGLISH
+
+5
+00:00:05,137 --> 00:00:06,256
+Tap on id: ArrowForwardButton
+
+6
+00:00:06,256 --> 00:00:07,376
+Tap on id: PrivacyPolicyCloseButton
+
+7
+00:00:07,376 --> 00:00:08,445
+Tap on id: PhoneCredentialButton
+
+8
+00:00:08,445 --> 00:00:09,504
+Tap on id: PhoneField
+
+9
+00:00:09,504 --> 00:00:10,505
+Input text 5551230001
+
+10
+00:00:10,505 --> 00:00:11,506
+Hide keyboard
+
+11
+00:00:11,506 --> 00:00:12,557
+Tap on id: ArrowForwardButton
+
+12
+00:00:12,557 --> 00:00:13,669
+Tap on id: FirstNameField
+
+13
+00:00:13,669 --> 00:00:14,669
+Input text Ada
+
+14
+00:00:14,669 --> 00:00:15,807
+Tap on id: LastNameField
+
+15
+00:00:15,807 --> 00:00:16,808
+Input text Admin
+
+16
+00:00:16,808 --> 00:00:17,809
+Hide keyboard
+
+17
+00:00:17,809 --> 00:00:18,859
+Tap on id: ArrowForwardButton
+
+18
+00:00:18,859 --> 00:00:20,421
+Tap on id: TutorialDoneButton
+
+19
+00:00:20,421 --> 00:00:21,591
+Tap on id: CaptureButton
+
+20
+00:00:21,591 --> 00:00:21,598
+Wait until id: ApproveButton is visible
+
+21
+00:00:21,598 --> 00:00:22,695
+Tap on id: ApproveButton
+
+22
+00:00:22,695 --> 00:00:22,704
+Wait until id: TrackButton is visible
+
+23
+00:00:22,704 --> 00:00:22,746
+Take screenshot step-02-runFlow-signup
+
+24
+00:00:22,746 --> 00:00:23,875
+Tap on id: TrackButton
+
+25
+00:00:23,875 --> 00:00:23,882
+Wait until id: UserButton_${WALLET} is visible
+
+26
+00:00:23,882 --> 00:00:24,981
+Tap on id: UserButton_5551230001
+
+27
+00:00:24,981 --> 00:00:26,088
+Tap on id: ArrowForwardButton
+
+28
+00:00:26,088 --> 00:00:26,121
+Wait until id: OrgNameField is visible
+
+29
+00:00:26,121 --> 00:00:27,520
+Tap on id: ArrowForwardButton
+
+30
+00:00:27,520 --> 00:00:28,609
+Tap on id: TutorialDoneButton
+
+31
+00:00:28,609 --> 00:00:28,635
+Wait until id: CaptureButton is visible
+
+32
+00:00:28,635 --> 00:00:28,650
+Take screenshot step-03-runFlow-start-capture
+
+33
+00:00:28,650 --> 00:00:29,710
+Tap on id: CaptureButton
+
+34
+00:00:29,710 --> 00:00:29,726
+Take screenshot step-04-tapOn-CaptureButton
+
+35
+00:00:29,726 --> 00:00:35,092
+Wait until id: TutorialDoneButton is visible
+
+36
+00:00:35,092 --> 00:00:35,109
+Take screenshot step-05-extendedWaitUntil-TutorialDoneButton
+
+37
+00:00:35,109 --> 00:00:36,157
+Tap on id: TutorialDoneButton
+
+38
+00:00:36,157 --> 00:00:36,172
+Take screenshot step-06-tapOn-TutorialDoneButton
+
+39
+00:00:36,172 --> 00:00:36,183
+Assert that id: ApproveButton is visible
+
+40
+00:00:36,183 --> 00:00:37,232
+Tap on id: ApproveButton
+
+41
+00:00:37,232 --> 00:00:37,825
+Take screenshot step-08-tapOn-ApproveButton
+
+42
+00:00:37,825 --> 00:00:37,842
+Wait until id: CaptureButton is visible
+
+43
+00:00:37,842 --> 00:00:37,861
+Take screenshot step-09-extendedWaitUntil-CaptureButton
+
+44
+00:00:37,861 --> 00:00:38,923
+Tap on id: ArrowBackButton
+
+45
+00:00:38,923 --> 00:00:38,938
+Take screenshot step-10-tapOn-ArrowBackButton
+
+46
+00:00:38,938 --> 00:00:38,945
+Wait until id: TrackButton is visible
+
+47
+00:00:38,945 --> 00:00:38,957
+Take screenshot step-11-extendedWaitUntil-TrackButton
+
+48
+00:00:38,957 --> 00:00:38,965
+Assert that "1", id: TreesToSyncCount is visible
+
+49
+00:00:38,965 --> 00:00:38,977
+Take screenshot step-12-end-assertVisible-TreesToSyncCount
+

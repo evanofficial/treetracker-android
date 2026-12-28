@@ -25,6 +25,7 @@ import org.greenstand.android.TreeTracker.database.TreeTrackerDAO
 import org.greenstand.android.TreeTracker.database.entity.UserEntity
 import org.greenstand.android.TreeTracker.models.location.LocationUpdateManager
 import org.greenstand.android.TreeTracker.models.messages.database.MessagesDAO
+import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.models.user.User
 import org.greenstand.android.TreeTracker.utilities.TimeProvider
 import java.util.*
@@ -36,6 +37,7 @@ class UserRepo(
     private val timeProvider: TimeProvider,
     private val messagesDao: MessagesDAO,
     private val exceptionDataCollector: ExceptionDataCollector,
+    private val orgRepo: OrgRepo,
 ) {
     fun users(): Flow<List<User>> =
         dao
@@ -81,6 +83,7 @@ class UserRepo(
         withContext(Dispatchers.IO) {
             val location = locationUpdateManager.currentLocation
             val time = timeProvider.currentTime()
+            val orgId = orgRepo.bindableOrgId()
 
             val entity =
                 UserEntity(
@@ -97,6 +100,7 @@ class UserRepo(
                     powerUser = isPowerUser,
                     photoPath = photoPath,
                     photoUrl = null,
+                    organizationId = orgId,
                 )
 
             if (isPowerUser) {
@@ -137,14 +141,17 @@ class UserRepo(
 
     suspend fun updateUser(user: User) {
         val userEntity = dao.getUserById(user.id) ?: return
+        val photoChanged = user.photoPath != userEntity.photoPath
+        // Phone and email stay as registered: the upload service rejects a wallet registration
+        // whose email has no "@", which writing the wallet into both fields caused.
         val updated =
             userEntity
                 .copy(
                     firstName = user.firstName,
                     lastName = user.lastName ?: "",
-                    phone = user.wallet,
-                    email = user.wallet,
                     photoPath = user.photoPath,
+                    // A new photo needs uploading before the registration is sent again.
+                    photoUrl = if (photoChanged) null else userEntity.photoUrl,
                     uploaded = false,
                 ).also { it.id = user.id }
         dao.updateUser(updated)

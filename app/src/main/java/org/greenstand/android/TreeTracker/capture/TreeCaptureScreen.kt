@@ -60,6 +60,7 @@ import org.greenstand.android.TreeTracker.models.FeatureFlags
 import org.greenstand.android.TreeTracker.models.PermissionRequest
 import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
+import org.greenstand.android.TreeTracker.permissions.requestCameraPermissionIfNeeded
 import org.greenstand.android.TreeTracker.theme.CustomTheme
 import org.greenstand.android.TreeTracker.view.ActionBar
 import org.greenstand.android.TreeTracker.view.AppButtonColors
@@ -92,7 +93,8 @@ fun TreeCaptureScreen(
     cameraControl.isImageScalingEnabled = state.forceImageScaling
     cameraControl.imageScaleHeight = state.imageScalingHeight
 
-    PermissionRequest()
+    val cameraAllowed = requestCameraPermissionIfNeeded(onCancel = { navigator.throttledPopBackStack() })
+    if (cameraAllowed) PermissionRequest()
 
     HandleUIEvents(viewModel)
 
@@ -134,14 +136,16 @@ fun TreeCaptureScreen(
             viewModel.handleAction(TreeCaptureAction.CreateFakeTrees)
         },
         cameraPreview = { modifier ->
-            Camera(
-                isSelfieMode = false,
-                cameraControl = cameraControl,
-                modifier = modifier,
-                onImageCaptured = {
-                    viewModel.handleAction(TreeCaptureAction.OnImageCaptured(it))
-                },
-            )
+            if (cameraAllowed) {
+                Camera(
+                    isSelfieMode = false,
+                    cameraControl = cameraControl,
+                    modifier = modifier,
+                    onImageCaptured = {
+                        viewModel.handleAction(TreeCaptureAction.OnImageCaptured(it))
+                    },
+                )
+            }
         },
     )
 }
@@ -198,6 +202,7 @@ fun TreeCapture(
         if (state.isLocationAvailable == false) {
             CustomDialog(
                 dialogIcon = painterResource(id = R.drawable.error_outline),
+                backgroundModifier = Modifier.testTag(TestTags.BAD_GPS_DIALOG),
                 title = stringResource(R.string.poor_gps_header),
                 textContent = stringResource(R.string.poor_gps_message),
                 onPositiveClick = onBadGpsRetryClicked,

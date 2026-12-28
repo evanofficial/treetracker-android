@@ -43,6 +43,7 @@ object TestTags {
     const val TOP_BAR_LOGO = "TopBarLogo"
     const val TOP_BAR_LANGUAGE_BUTTON = "TopBarLanguageButton"
     const val SNACKBAR = "Snackbar"
+    const val SNACKBAR_MESSAGE = "SnackbarMessage"
 
     // Dialogs (CustomDialog, tutorials, privacy policy)
     const val DIALOG_TITLE = "DialogTitle"
@@ -53,6 +54,10 @@ object TestTags {
     const val DIALOG_USER_BUTTON = "DialogUserButton"
     const val TUTORIAL_DONE_BUTTON = "TutorialDoneButton"
     const val PRIVACY_POLICY_CLOSE_BUTTON = "PrivacyPolicyCloseButton"
+    const val CAMERA_RATIONALE_DIALOG = "CameraRationaleDialog"
+    const val LOCATION_RATIONALE_DIALOG = "LocationRationaleDialog"
+    const val PERMISSION_SETTINGS_DIALOG = "PermissionSettingsDialog"
+    const val BAD_GPS_DIALOG = "BadGpsDialog"
 
     // Signup
     const val PHONE_CREDENTIAL_BUTTON = "PhoneCredentialButton"
@@ -124,6 +129,19 @@ object TestTags {
     // Dev options
     const val SYNC_OVERLAY_SWITCH = "SyncOverlaySwitch"
     const val SENSOR_OVERLAY_SWITCH = "SensorOverlaySwitch"
+    const val DEBUG_OVERLAY_MENU_BUTTON = "DebugOverlayMenuButton"
+    const val DEBUG_SYNC_OVERLAY_TOGGLE = "DebugSyncOverlayToggle"
+    const val DEBUG_SENSOR_OVERLAY_TOGGLE = "DebugSensorOverlayToggle"
+    const val SYNC_OVERLAY = "SyncOverlay"
+    const val SYNC_OVERLAY_ERROR = "SyncOverlayError"
+    const val SENSOR_OVERLAY = "SensorOverlay"
+    const val ORG_OVERRIDES_SWITCH = "OrgOverridesSwitch"
+    const val CURRENT_ORG_ID = "CurrentOrgId"
+    const val CURRENT_ORG_NAME = "CurrentOrgName"
+    const val ORG_OVERRIDES_RESET = "OrgOverridesReset"
+    const val ORG_OVERRIDE_WALLET = "OrgOverrideWallet"
+    const val ORG_OVERRIDES_SETUP_FLOW = "OrgOverridesSetupFlow"
+    const val ORG_OVERRIDES_CAPTURE_FLOW = "OrgOverridesCaptureFlow"
 
     /** A language on the language picker, by its enum name: `LanguageOption_ENGLISH`. */
     fun languageOption(name: String) = "LanguageOption_$name"
@@ -148,4 +166,10 @@ object TestTags {
 
     /** A dev options parameter, by its config name. */
     fun devParam(name: String) = "DevParam_$name"
+
+    /** An org link override switch on dev options, by step route or feature key. */
+    fun orgOverride(id: String) = "OrgOverride_$id"
+
+    /** The reset button of one org link override on dev options, by step route or feature key. */
+    fun orgOverrideReset(id: String) = "OrgOverrideReset_$id"
 }

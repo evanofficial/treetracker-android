@@ -78,6 +78,7 @@ class SessionTracker(
     ): SessionEntity =
         withContext(Dispatchers.IO) {
             val userEntity = dao.getUserById(userId) ?: error("Could not find user of id $userId")
+            val organization = organizationName ?: orgRepo.currentOrg().name
 
             SessionEntity(
                 uuid = UUID.randomUUID().toString(),
@@ -86,11 +87,23 @@ class SessionTracker(
                 destinationWallet = userEntity.wallet ?: orgRepo.currentOrg().walletId,
                 startTime = timeProvider.currentTime(),
                 isUploaded = false,
-                organization = organizationName ?: orgRepo.currentOrg().name,
+                organization = organization,
+                organizationId = linkedOrgIdFor(organization),
                 deviceConfigId = dao.getLatestDeviceConfig()!!.id,
                 note = sessionNote,
             ).also { it.id = dao.insertSession(it) }
         }
+
+    /**
+     * The current org link's id, when the session is for that org. Interim rule (Greenstand/treetracker#21):
+     * send the link's org id, and drop it when the planter typed or picked a different org name.
+     * Null when no org link was opened (the default org).
+     */
+    private fun linkedOrgIdFor(organization: String?): String? {
+        val linkedOrg = orgRepo.baseCurrentOrg()
+        if (linkedOrg.id == OrgRepo.DEFAULT_ORG_ID) return null
+        return linkedOrg.id.takeIf { organization?.trim() == linkedOrg.name.trim() }
+    }
 
     /** Sets the end time of session [sessionId], leaving the current session alone. */
     suspend fun closeSession(sessionId: Long) {
@@ -115,6 +128,19 @@ class SessionTracker(
         exceptionDataCollector.clear(ExceptionDataCollector.DESTINATION_WALLET)
         exceptionDataCollector.clear(ExceptionDataCollector.SESSION_NOTE)
         exceptionDataCollector.set(ExceptionDataCollector.IS_IN_SESSION, false)
+    }
+
+    /**
+     * Makes the session that was in progress when Android killed the app current again, so the
+     * restored capture flow keeps adding trees to it. Returns false when no session was running.
+     */
+    fun resumeInterruptedSession(): Boolean {
+        if (_currentSessionId != null) return true
+        val sessionId = preferences.getLong(SESSION_ID_KEY)
+        if (sessionId == -1L) return false
+        _currentSessionId = sessionId
+        exceptionDataCollector.set(ExceptionDataCollector.IS_IN_SESSION, true)
+        return true
     }
 
     fun wasSessionInterrupted(): Boolean =

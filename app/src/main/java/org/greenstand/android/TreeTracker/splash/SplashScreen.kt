@@ -26,8 +26,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -43,6 +47,7 @@ import org.greenstand.android.TreeTracker.navigation.DashboardRoute
 import org.greenstand.android.TreeTracker.navigation.LanguageRoute
 import org.greenstand.android.TreeTracker.navigation.SplashRoute
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
+import org.greenstand.android.TreeTracker.permissions.requestCameraPermissionIfNeeded
 import org.greenstand.android.TreeTracker.view.AppColors
 import org.greenstand.android.TreeTracker.view.TestTags
 import timber.log.Timber
@@ -56,7 +61,6 @@ fun SplashScreen(
 ) {
     val permissions =
         mutableListOf(
-            Manifest.permission.CAMERA,
             Manifest.permission.ACCESS_COARSE_LOCATION,
             Manifest.permission.ACCESS_FINE_LOCATION,
         )
@@ -75,26 +79,32 @@ fun SplashScreen(
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.RequestMultiplePermissions(),
             onResult = { result ->
+                // Move on whatever the user answered: a denied permission must not leave the app
+                // on the splash image. Screens that need location (capture) ask for it again.
                 scope.launch {
-                    if (isLocationPermissionGranted(result)) {
-                        Timber.tag("BuildVariant").d("build variant: ${BuildConfig.BUILD_TYPE}")
+                    Timber.tag("BuildVariant").d("build variant: ${BuildConfig.BUILD_TYPE}")
 
-                        viewModel.bootstrap()
+                    viewModel.bootstrap()
 
-                        delay(1000)
+                    delay(1000)
 
-                        if (viewModel.isInitialSetupRequired()) {
+                    if (viewModel.isInitialSetupRequired()) {
+                        if (isLocationPermissionGranted(result)) {
                             viewModel.handleAction(SplashAction.StartGPSUpdatesForSignup)
-                            navigateToLanguageScreen(navigator)
-                        } else {
-                            navigateToDashboardScreen(navigator)
                         }
+                        navigateToLanguageScreen(navigator)
+                    } else {
+                        navigateToDashboardScreen(navigator)
                     }
                 }
             },
         )
-    LaunchedEffect(true) {
-        permissionRequester.launch(permissions.toTypedArray())
+
+    // The camera is asked for first, on its own: Android handles one request at a time.
+    var cameraSkipped by rememberSaveable { mutableStateOf(false) }
+    val cameraAnswered = cameraSkipped || requestCameraPermissionIfNeeded(onCancel = { cameraSkipped = true })
+    LaunchedEffect(cameraAnswered) {
+        if (cameraAnswered) permissionRequester.launch(permissions.toTypedArray())
     }
 
     Splash()

@@ -19,8 +19,11 @@ jobs:
     timeout-minutes: 45
     env:
       API_LEVEL: "35"
-      # The Test Buddy commit tb is built from. Bump it to pick up a newer tb.
-      TESTBUDDY_REF: 6c7a54affd233711d5921c310f0c9acee3141dc9
+      # The Test Buddy commit tb is built from: v0.6.3. Bump it to pick up a newer tb, here and in
+      # flow-runner-job.yml. (v0.5.2 and later: killApp ends the process like Android does and keeps
+      # the saved state, which the process death flows, H7 and H10, need.)
+      # This check runs every flow without recording; e2e-affected.yml records annotated videos.
+      TESTBUDDY_REF: 447f360efb307b348925825c434b1e4cf3271ebb
     steps:
       - uses: actions/checkout@v4
 
@@ -62,6 +65,9 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       # A booted emulator snapshot, saved once, so later runs skip the cold boot.
+      # Both cameras are emulated: sign-up opens the front camera for the selfie and tree capture
+      # the back one, and the app crashes when the camera it asks for is missing. The key names
+      # the camera setup so a snapshot saved without cameras is not reused.
       - name: Emulator snapshot cache
         uses: actions/cache@v4
         id: avd-cache
@@ -69,7 +75,7 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-${{ env.API_LEVEL }}-google_apis-x86_64
+          key: avd-${{ env.API_LEVEL }}-google_apis-x86_64-cameras
 
       - name: Create the emulator snapshot
         if: steps.avd-cache.outputs.cache-hit != 'true'
@@ -79,7 +85,7 @@ jobs:
           target: google_apis
           arch: x86_64
           force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: true
           script: echo "snapshot saved"
 
@@ -90,11 +96,11 @@ jobs:
           target: google_apis
           arch: x86_64
           force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: true
           script: |
             adb install -r app/build/outputs/apk/debug/app-debug.apk
-            bin/tb test e2e/flows/ -p android --format junit --output build/e2e/android.xml --debug-output build/e2e/android
+            TB="$GITHUB_WORKSPACE/bin/tb" bash e2e/run.sh -s "$(adb get-serialno)"
 
       - name: Test report and debug files
         if: always()

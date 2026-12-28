@@ -156,12 +156,25 @@ class UploadRequestsSerializationTest {
                 lat = 1.0,
                 lon = 2.0,
                 createdAt = "2023-01-01T00:00:00Z",
+                organizationId = 42,
             )
 
         val encoded = json.encodeToString(request)
 
         assertEquals(
-            setOf("id", "wallet", "user_photo_url", "first_name", "last_name", "phone", "email", "lat", "lon", "registered_at"),
+            setOf(
+                "id",
+                "wallet",
+                "user_photo_url",
+                "first_name",
+                "last_name",
+                "phone",
+                "email",
+                "lat",
+                "lon",
+                "registered_at",
+                "organization_id",
+            ),
             parse(encoded).keys,
         )
         assertEquals(request, json.decodeFromString<WalletRegistrationRequest>(encoded))
@@ -181,10 +194,34 @@ class UploadRequestsSerializationTest {
         val encoded = json.encodeToString(request)
 
         assertEquals(
-            setOf("id", "originating_wallet_registration_id", "target_wallet", "organization", "device_configuration_id"),
+            setOf(
+                "id",
+                "originating_wallet_registration_id",
+                "target_wallet",
+                "organization",
+                "device_configuration_id",
+                "organization_id",
+            ),
             parse(encoded).keys,
         )
         assertEquals(request, json.decodeFromString<SessionRequest>(encoded))
+    }
+
+    @Test
+    fun `session request sends the org link id as organization_id`() {
+        val request = SessionRequest("session-uuid", "user-uuid", "target", "org", "config-uuid", organizationId = "109288091")
+
+        val encoded = parse(json.encodeToString(request))
+
+        assertEquals("109288091", encoded["organization_id"]!!.jsonPrimitive.content)
+        assertTrue(encoded["organization_id"]!!.jsonPrimitive.isString)
+    }
+
+    @Test
+    fun `session request without an org link sends a null organization_id`() {
+        val encoded = parse(json.encodeToString(SessionRequest("session-uuid", "user-uuid", "target", "org", "config-uuid")))
+
+        assertEquals(JsonNull, encoded["organization_id"])
     }
 
     @Test

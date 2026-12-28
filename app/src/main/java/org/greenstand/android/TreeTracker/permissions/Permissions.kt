@@ -26,7 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat.startActivity
 import androidx.lifecycle.Lifecycle
@@ -44,8 +46,13 @@ import org.greenstand.android.TreeTracker.permissions.PermissionAction
 import org.greenstand.android.TreeTracker.permissions.PermissionViewModel
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
 import org.greenstand.android.TreeTracker.root.LocalViewModelFactory
+import org.greenstand.android.TreeTracker.view.TestTags
 import org.greenstand.android.TreeTracker.view.dialogs.CustomDialog
 
+/**
+ * Asks for the location (and activity recognition) the capture screen needs. The camera is asked
+ * for separately, by `requestCameraPermissionIfNeeded`.
+ */
 @ExperimentalPermissionsApi
 @Composable
 fun PermissionRequest(
@@ -57,7 +64,6 @@ fun PermissionRequest(
         buildList {
             add(Manifest.permission.ACCESS_COARSE_LOCATION)
             add(Manifest.permission.ACCESS_FINE_LOCATION)
-            add(Manifest.permission.CAMERA)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 add(Manifest.permission.ACTIVITY_RECOGNITION)
             }
@@ -85,27 +91,6 @@ fun PermissionRequest(
 
     permissionsState.permissions.forEach { perm ->
         when (perm.permission) {
-            Manifest.permission.CAMERA -> {
-                when {
-                    perm.status.isGranted -> {}
-                    perm.status.shouldShowRationale -> {
-                        CustomDialog(
-                            title = stringResource(R.string.accept_camera_permission_header),
-                            textContent = stringResource(R.string.accept_camera_permission_message),
-                            onNegativeClick = {
-                                navigator.throttledPopBackStack()
-                            },
-                            onPositiveClick = {
-                                perm.launchPermissionRequest()
-                                navigator.throttledPopBackStack()
-                            },
-                        )
-                    }
-                    else -> {
-                        PermissionDeniedPermanentlyDialog(navigator)
-                    }
-                }
-            }
             Manifest.permission.ACCESS_FINE_LOCATION -> {
                 when {
                     perm.status.isGranted -> {
@@ -149,6 +134,7 @@ fun LocationRationaleDialog(
     perm: PermissionState,
 ) {
     CustomDialog(
+        backgroundModifier = Modifier.testTag(TestTags.LOCATION_RATIONALE_DIALOG),
         title = stringResource(R.string.accept_location_permission_header),
         textContent = stringResource(R.string.accept_location_permission_message),
         onNegativeClick = {
@@ -173,6 +159,7 @@ fun PermissionDeniedPermanentlyDialog(navigator: Navigator) {
     val activity: Context = LocalContext.current as Activity
 
     CustomDialog(
+        backgroundModifier = Modifier.testTag(TestTags.PERMISSION_SETTINGS_DIALOG),
         title = stringResource(R.string.open_settings_header),
         textContent = stringResource(R.string.open_settings_message),
         onNegativeClick = {

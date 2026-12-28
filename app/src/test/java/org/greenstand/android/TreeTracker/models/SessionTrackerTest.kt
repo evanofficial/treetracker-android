@@ -101,6 +101,25 @@ class SessionTrackerTest {
     }
 
     @Test
+    fun `WHEN a session was interrupted THEN resumeInterruptedSession makes it current`() {
+        every { preferences.getLong(SessionTracker.SESSION_ID_KEY) } returns 42L
+
+        assertTrue(sessionTracker.resumeInterruptedSession())
+
+        assertEquals(42L, sessionTracker.currentSessionId)
+        assertFalse(sessionTracker.wasSessionInterrupted())
+    }
+
+    @Test
+    fun `WHEN no session was running THEN resumeInterruptedSession returns false`() {
+        every { preferences.getLong(SessionTracker.SESSION_ID_KEY) } returns -1L
+
+        assertFalse(sessionTracker.resumeInterruptedSession())
+
+        assertEquals(null, sessionTracker.currentSessionId)
+    }
+
+    @Test
     fun `WHEN no active session THEN endSession no-ops`() =
         runTest {
             sessionTracker.endSession()
@@ -129,12 +148,42 @@ class SessionTrackerTest {
             assertFalse(result)
         }
 
+    @Test
+    fun `WHEN a resumed session is ended THEN it is closed and no longer persisted`() =
+        runTest {
+            every { preferences.getLong(any(), any()) } returns 5L
+            val session = mockk<SessionEntity>(relaxed = true)
+            coEvery { dao.getSessionById(5L) } returns session
+            sessionTracker.resumeInterruptedSession()
+
+            sessionTracker.endSession()
+
+            coVerify { dao.getSessionById(5L) }
+            coVerify { dao.updateSession(session) }
+            verify { editor.putLong(SessionTracker.SESSION_ID_KEY, -1) }
+            assertEquals(null, sessionTracker.currentSessionId)
+        }
+
+    @Test
+    fun `WHEN a session is already current THEN resumeInterruptedSession keeps it`() =
+        runTest {
+            setupStartSessionMocks()
+            sessionTracker.startSession()
+            val current = sessionTracker.currentSessionId
+            every { preferences.getLong(any(), any()) } returns 99L
+
+            sessionTracker.resumeInterruptedSession()
+
+            assertEquals(current, sessionTracker.currentSessionId)
+        }
+
     // --- Org name attribution tests ---
 
     private fun setupStartSessionMocks(
         organizationName: String? = null,
         currentOrgName: String = "Kasiki Hai",
         sessionNote: String? = null,
+        currentOrgId: String = "123",
     ) {
         val captureSetupData = mockk<CaptureSetupData>(relaxed = true)
         val fakeUser = FakeFileGenerator.fakeUsers.first()
@@ -145,8 +194,9 @@ class SessionTrackerTest {
         mockkObject(CaptureSetupScopeManager)
         every { CaptureSetupScopeManager.getData() } returns captureSetupData
 
-        val org = Org(id = "123", name = currentOrgName, walletId = "wallet-123", logoPath = "", captureSetupFlow = emptyList(), captureFlow = emptyList())
+        val org = Org(id = currentOrgId, name = currentOrgName, walletId = "wallet-123", logoPath = "", captureSetupFlow = emptyList(), captureFlow = emptyList())
         every { orgRepo.currentOrg() } returns org
+        every { orgRepo.baseCurrentOrg() } returns org
 
         coEvery { dao.getUserById(fakeUser.id) } returns FakeFileGenerator.fakeUserEntity
         coEvery { dao.getLatestDeviceConfig() } returns FakeFileGenerator.fakeDeviceConfig
@@ -183,6 +233,42 @@ class SessionTrackerTest {
             val slot = slot<SessionEntity>()
             coVerify { dao.insertSession(capture(slot)) }
             assertEquals("User Typed Org", slot.captured.organization)
+        }
+
+    @Test
+    fun `WHEN the session is for the org link's org THEN it stores the link's org id`() =
+        runTest {
+            setupStartSessionMocks(organizationName = " Kasiki Hai ", currentOrgName = "Kasiki Hai", currentOrgId = "109288091")
+
+            sessionTracker.startSession()
+
+            val slot = slot<SessionEntity>()
+            coVerify { dao.insertSession(capture(slot)) }
+            assertEquals("109288091", slot.captured.organizationId)
+        }
+
+    @Test
+    fun `WHEN the planter typed another org THEN the session has no org id`() =
+        runTest {
+            setupStartSessionMocks(organizationName = "User Typed Org", currentOrgName = "Kasiki Hai", currentOrgId = "109288091")
+
+            sessionTracker.startSession()
+
+            val slot = slot<SessionEntity>()
+            coVerify { dao.insertSession(capture(slot)) }
+            assertEquals(null, slot.captured.organizationId)
+        }
+
+    @Test
+    fun `WHEN no org link was opened THEN the session has no org id`() =
+        runTest {
+            setupStartSessionMocks(organizationName = null, currentOrgName = "Greenstand", currentOrgId = OrgRepo.DEFAULT_ORG_ID)
+
+            sessionTracker.startSession()
+
+            val slot = slot<SessionEntity>()
+            coVerify { dao.insertSession(capture(slot)) }
+            assertEquals(null, slot.captured.organizationId)
         }
 
     @Test

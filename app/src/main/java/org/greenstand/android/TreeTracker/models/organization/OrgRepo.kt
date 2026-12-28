@@ -28,13 +28,13 @@ import org.greenstand.android.TreeTracker.preferences.PrefKeys
 import org.greenstand.android.TreeTracker.preferences.Preferences
 import timber.log.Timber
 
-// TEST DEEPLINK: app://mobile.treetracker.org/org?id=109288091&name=Kasiki%20Hai
-// TEST DEEPLINK: app://mobile.treetracker.org/org?params={"id":"109288091","version":"1","name":"Kasiki Hai","walletId":"klasdlk1-a0a23lmnzcln9o3","captureSetupFlow":[{"route":"user-select"},{"route":"session-note"}],"captureFlow":[{"route":"capture/{profilePicUrl}"},{"route":"tree-image-review/{photoPath}"},{"route":"tree-height-selection"}]}
+// TEST ORG LINK: https://app.treetracker.org/?org_id=109288091&org_name=Kasiki%20Hai
 
 class OrgRepo(
     private val dao: TreeTrackerDAO,
     private val prefs: Preferences,
     private val json: Json,
+    private val overrideStore: OrgOverrideStore? = null,
 ) {
     private var currentOrg: Org? = null
 
@@ -105,10 +105,38 @@ class OrgRepo(
         Timber.tag("OrgRepo").d("Org settings: $currentOrg")
     }
 
-    fun currentOrg(): Org =
+    /**
+     * The current org with any dev options overrides (debug builds only) applied on top.
+     * Everything that runs the org's flows, features or wallet reads it through here.
+     */
+    fun currentOrg(): Org {
+        val org = baseCurrentOrg()
+        return overrideStore?.active?.applyTo(org) ?: org
+    }
+
+    /** The current org exactly as its org link (or the default org) configured it. */
+    fun baseCurrentOrg(): Org =
         currentOrg ?: error(
             "OrgRepo not initialized. Call init() before accessing currentOrg().",
         )
+
+    /**
+     * The org id a planter binds to at signup, or null when nothing should bind.
+     *
+     * Only an org an install link brought in binds. Picking a different org in the
+     * picker drops the id, so the planter arrives unbound and is bound by hand.
+     * Whether the id names a real organization is the transformer's call, not ours.
+     */
+    fun bindableOrgId(): Int? {
+        val linkedOrgId = prefs.getString(LINKED_ORG_ID_KEY) ?: return null
+        if (baseCurrentOrg().id != linkedOrgId) return null
+        return linkedOrgId.toIntOrNull()
+    }
+
+    /** Records that this org arrived from an install link, not from the picker. */
+    private fun rememberLinkedOrg(orgId: String) {
+        prefs.edit().putString(LINKED_ORG_ID_KEY, orgId).commit()
+    }
 
     suspend fun addOrgFromRemoteConfig(
         orgId: String,
@@ -136,6 +164,7 @@ class OrgRepo(
             val validatedEntity = validateOrgRoutes(orgEntity)
             dao.insertOrg(validatedEntity)
             setOrg(validatedEntity.id)
+            rememberLinkedOrg(validatedEntity.id)
             Timber.tag(ORG_LINK_TAG).i("Org '$orgName' ($orgId) loaded from Remote Config")
             true
         } catch (e: Exception) {
@@ -171,6 +200,7 @@ class OrgRepo(
                 )
             dao.insertOrg(orgEntity)
             setOrg(orgEntity.id)
+            rememberLinkedOrg(orgEntity.id)
             Timber.tag(ORG_LINK_TAG).i("Minimal org '$orgName' ($orgId) created with default flows")
             true
         } catch (e: Exception) {
@@ -217,5 +247,6 @@ class OrgRepo(
         const val DEFAULT_ORG_ID = "-1"
         private const val ORG_LINK_TAG = "OrgLink"
         private val CURRENT_ORG_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("current-org")
+        private val LINKED_ORG_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("linked-org")
     }
 }
